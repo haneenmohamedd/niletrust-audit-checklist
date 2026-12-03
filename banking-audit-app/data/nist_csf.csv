@@ -1,0 +1,35 @@
+ID,Function,Subcategory text
+GV.RR-02,GOVERN,"Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, understood, and enforced"
+GV.RR-04,GOVERN,Cybersecurity is included in human resources practices
+GV.SC-02,GOVERN,"Cybersecurity roles and responsibilities for suppliers, customers, and partners are established, communicated, and coordinated internally and externally"
+GV.SC-04,GOVERN,Suppliers are known and prioritized by criticality
+GV.SC-05,GOVERN,"Requirements to address cybersecurity risks in supply chains are established, prioritized, and integrated into contracts and other types of agreements with suppliers and other relevant third parties"
+GV.SC-06,GOVERN,Planning and due diligence are performed to reduce risks before entering into formal supplier or other third-party relationships
+GV.SC-07,GOVERN,"The risks posed by a supplier, their products and services, and other third parties are understood, recorded, prioritized, assessed, responded to, and monitored over the course of the relationship"
+ID.AM-01,IDENTIFY,Inventories of hardware managed by the organization are maintained
+ID.AM-02,IDENTIFY,"Inventories of software, services, and systems managed by the organization are maintained"
+ID.AM-03,IDENTIFY,Representations of the organization's authorized network communication and internal and external network data flows are maintained
+ID.AM-07,IDENTIFY,Inventories of data and corresponding metadata for designated data types are maintained
+ID.RA-01,IDENTIFY,"Vulnerabilities in assets are identified, validated, and recorded"
+ID.RA-07,IDENTIFY,"Changes and exceptions are managed, assessed for risk impact, recorded, and tracked"
+ID.IM-02,IDENTIFY,"Improvements are identified from security tests and exercises, including those done in coordination with suppliers and relevant third parties"
+ID.IM-04,IDENTIFY,"Incident response plans and other cybersecurity plans that affect operations are established, communicated, maintained, and improved"
+PR.AA-01,PROTECT,"Identities and credentials for authorized users, services, and hardware are managed by the organization"
+PR.AA-03,PROTECT,"Users, services, and hardware are authenticated"
+PR.AA-05,PROTECT,"Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties"
+PR.AA-06,PROTECT,"Physical access to assets is managed, monitored, and enforced commensurate with risk"
+PR.AT-01,PROTECT,Personnel are provided with awareness and training so that they possess the knowledge and skills to perform general tasks with cybersecurity risks in mind
+PR.DS-01,PROTECT,"The confidentiality, integrity, and availability of data-at-rest are protected"
+PR.DS-02,PROTECT,"The confidentiality, integrity, and availability of data-in-transit are protected"
+PR.DS-11,PROTECT,"Backups of data are created, protected, maintained, and tested"
+PR.PS-01,PROTECT,Configuration management practices are established and applied
+PR.PS-02,PROTECT,"Software is maintained, replaced, and removed commensurate with risk"
+PR.PS-04,PROTECT,Log records are generated and made available for continuous monitoring
+PR.IR-01,PROTECT,Networks and environments are protected from unauthorized logical access and usage
+PR.IR-03,PROTECT,Mechanisms are implemented to achieve resilience requirements in normal and adverse situations
+DE.CM-01,DETECT,Networks and network services are monitored to find potentially adverse events
+DE.CM-06,DETECT,External service provider activities and services are monitored to find potentially adverse events
+DE.CM-09,DETECT,"Computing hardware and software, runtime environments, and their data are monitored to find potentially adverse events"
+DE.AE-02,DETECT,Potentially adverse events are analyzed to better understand associated activities
+RS.MA-01,RESPOND,The incident response plan is executed in coordination with relevant third parties once an incident is declared
+RC.RP-03,RECOVER,The integrity of backups and other restoration assets is verified before using them for restoration

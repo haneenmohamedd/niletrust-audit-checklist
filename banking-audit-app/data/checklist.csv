@@ -1,0 +1,129 @@
+ID,Owner,Section,TL;DR,Standard & Control,Audit Question,Associated Action Items,Risk / Severity,Urgency,Justification,Status
+AC-01,Person 1,Access Control & Identity Management,"Access is granted by job role, with only the privileges each role needs.",PCI DSS v4.0.1 Req. 7.2.1 (p. 165) | NIST CSF 2.0 PR.AA-05,Do you have a documented access control model that grants access to CDE systems based on job role and the minimum privileges needed?,"• Request the access control policy and the role-to-permission matrix.
+• Sample 5 users from core banking and card management and confirm their access matches their role.
+• Confirm admin privileges are limited to named administrators.
+• Enhancement: automate role-based provisioning through the IAM system.",High,1–3 Months,Excess privileges let a compromised or malicious account reach card data far beyond what the job needs. Least privilege limits the damage any one account can do.,Not reviewed
+AC-02,Person 1,Access Control & Identity Management,All user and vendor accounts are reviewed regularly and wrong access is removed.,PCI DSS v4.0.1 Req. 7.2.4 (p. 169) | NIST CSF 2.0 PR.AA-05,"How often do you review all user accounts and their privileges, including vendor accounts, and who signs off on the review?","• Request the last two access review records with management sign-off.
+• Confirm reviews happen at least once every six months.
+• Check that vendor accounts (CoreSys, SecureATM) are included.
+• Verify that inappropriate access found in the review was actually removed.",Medium,1–3 Months,"Access drifts as staff change roles. Without periodic reviews, leftover permissions pile up unnoticed and become an easy path to card data.",Not reviewed
+AC-03,Person 1,Access Control & Identity Management,Every person logs in with their own unique ID; no shared accounts.,PCI DSS v4.0.1 Req. 8.2.1 (p. 179) | NIST CSF 2.0 PR.AA-01,"Does every person who accesses CDE systems, including administrators and vendors, log in with their own unique user ID?","• Pull user lists from core banking, card management and the ATM switch.
+• Look for shared or generic accounts (e.g. ""admin"", ""ops"", ""vendor1"").
+• For any shared account, check whether it meets the narrow exceptions in Req. 8.2.2.
+• Replace shared accounts with named individual accounts.",High,1–2 Weeks,"Shared logins destroy accountability: logs cannot show who did what, which blocks fraud and breach investigations.",Not reviewed
+AC-04,Person 1,Access Control & Identity Management,Leavers lose all access immediately.,PCI DSS v4.0.1 Req. 8.2.5 (p. 183) | NIST CSF 2.0 PR.AA-01,"When an employee or contractor leaves, how quickly is their access revoked, and how does HR notify IT?","• Get the list of leavers from the last 3 months from HR.
+• Compare it with active accounts on CDE systems; any match is a finding.
+• Review offboarding tickets and their timestamps.
+• Enhancement: automate deprovisioning from the HR system to IAM.",High,Immediate,"Former staff who keep access are a classic insider threat. In a bank, ex-employees know exactly which systems hold valuable data.",Not reviewed
+AC-05,Person 1,Access Control & Identity Management,Passwords meet PCI DSS minimum length and complexity.,PCI DSS v4.0.1 Req. 8.3.6 (p. 191) | NIST CSF 2.0 PR.AA-03,"What password length and complexity rules are enforced on CDE systems, and are they enforced by the system rather than only by policy?","• Collect password policy settings (e.g. directory settings screenshots) from CDE systems.
+• Compare them with the minimums in Req. 8.3.6 (confirm exact values in the PDF).
+• List systems that cannot enforce the rules technically.
+• Recommend passphrases plus MFA where systems are weak.",Medium,1–3 Months,Weak passwords are easily guessed or cracked. Strong passwords are the base layer that MFA builds on.,Not reviewed
+AC-06,Person 1,Access Control & Identity Management,MFA is required for all non-console access into the CDE.,PCI DSS v4.0.1 Req. 8.4.2 (p. 200) | NIST CSF 2.0 PR.AA-03,"Is multi-factor authentication required for every non-console login into the CDE, including administrators going through the jump server?","• Review MFA configuration on the jump server and on CDE systems.
+• Ask for a live demonstration or screenshots of an MFA login.
+• List any access paths without MFA and their justification.
+• Enable MFA on every CDE access path that lacks it.",High,Immediate,Stolen passwords are the most common way attackers get in. MFA stops a stolen password alone from reaching card data.,Not reviewed
+AC-07,Person 1,Access Control & Identity Management,"All remote access from outside the network uses MFA, including vendors.",PCI DSS v4.0.1 Req. 8.4.3 (p. 203) | NIST CSF 2.0 PR.AA-03,"Do all staff and vendors who connect remotely (VPN, remote support tools) have to use MFA?","• Review VPN and remote-support tool settings.
+• Confirm vendor sessions (CoreSys, SecureATM) require MFA.
+• Check for always-on or unmonitored vendor connections.
+• Enforce MFA and enable vendor access only when needed, for a limited time.",High,Immediate,"Remote access is exposed to the internet, and vendor remote access is a frequent entry point for attackers into payment systems.",Not reviewed
+AC-08,Person 1,Access Control & Identity Management,Only authorized people can physically enter rooms with CDE systems.,PCI DSS v4.0.1 Req. 9.2.1 (p. 214) | NIST CSF 2.0 PR.AA-06,How do you control and record who enters the data centers and rooms that hold CDE systems?,"• Review the badge-access system for the Cairo data center and Alexandria DR site.
+• Compare the badge access list with staff who actually need entry.
+• Check visitor procedures and camera or badge monitoring of sensitive areas (Req. 9.2.1.1).
+• Remove unnecessary badge access.",Medium,1–3 Months,Physical access to servers bypasses many digital controls: an intruder could plug in a device or remove disks.,Not reviewed
+NI-01,Person 2,Network & Infrastructure Security,Firewall rules are reviewed at least every six months.,PCI DSS v4.0.1 Req. 1.2.7 (p. 50) | NIST CSF 2.0 PR.IR-01,"How often are firewall and network security control rule sets reviewed, and when was the last review?","• Request the last two firewall review records.
+• Confirm reviews happen at least once every six months.
+• Check that unused or overly broad rules (e.g. allow any-to-any) were removed.
+• Assign a named owner for the review.",Medium,1–3 Months,"Rules pile up over time and old ""temporary"" rules become open doors that nobody remembers.",Not reviewed
+NI-02,Person 2,Network & Infrastructure Security,Only necessary inbound traffic can reach the CDE; everything else is denied.,PCI DSS v4.0.1 Req. 1.3.1 (p. 52) | NIST CSF 2.0 PR.IR-01,"Is inbound traffic to the CDE limited to only what is necessary, with all other traffic denied?","• Review the inbound rules on the CDE firewall.
+• Confirm a final deny-all rule exists.
+• Check that each allowed rule has a documented business reason.
+• Remove rules without a justification.",High,1–2 Weeks,Open inbound paths let an attacker who reaches the corporate network move straight to card systems.,Not reviewed
+NI-03,Person 2,Network & Infrastructure Security,"Firewalls separate every untrusted network (internet, vendors, cloud) from internal networks.",PCI DSS v4.0.1 Req. 1.4.1 (p. 55) | NIST CSF 2.0 PR.IR-01,"Are network security controls in place between all untrusted networks, such as the internet, vendor links and cloud, and your internal network?","• Review the network diagram for internet, vendor and cloud connections.
+• Confirm each connection passes through a firewall.
+• Check the link between NileCloud and the on-premises back end.
+• Close any direct, unfiltered connections.",High,1–2 Weeks,The boundary with untrusted networks is the first line of defense. One gap exposes internal systems directly to attackers.,Not reviewed
+NI-04,Person 2,Network & Infrastructure Security,Intrusion detection/prevention watches the network and alerts are acted on.,PCI DSS v4.0.1 Req. 11.5.1 (p. 284) | NIST CSF 2.0 DE.CM-01,"Do you use intrusion detection or prevention at the CDE perimeter and critical points, and who responds to its alerts?","• Check IDS/IPS placement on the network diagram.
+• Confirm detection signatures are kept up to date.
+• Confirm alerts reach ShieldSOC; sample 3 recent alerts and how they were handled.
+• Add coverage where it is missing.",High,1–2 Weeks,"Without intrusion detection, attackers can stay inside a network for months before anyone notices.",Not reviewed
+AV-01,Person 2,Asset & Vulnerability Management,An up-to-date inventory lists every in-scope system and what it does.,"PCI DSS v4.0.1 Req. 12.5.1 (p. 305) | NIST CSF 2.0 ID.AM-01, ID.AM-02","Do you keep an up-to-date inventory of all systems in PCI DSS scope, including what each one is used for?","• Request the current inventory.
+• Pick a sample of servers and network devices and check they are listed.
+• Confirm ATMs and the ATM switch are included.
+• Tie inventory updates to the change management process.",Medium,1–3 Months,You can't protect what you don't know you have. Unknown systems go unpatched and unmonitored.,Not reviewed
+AV-02,Person 2,Asset & Vulnerability Management,Security patches are installed promptly; critical ones within one month.,"PCI DSS v4.0.1 Req. 6.3.3 (p. 149) | NIST CSF 2.0 PR.PS-02, ID.RA-01","How quickly are security patches installed, and are critical patches installed within one month of release?","• Request patch reports for core banking, card management and the ATM switch.
+• Sample critical patches and compare release dates with install dates.
+• Check ATMs specifically, as they often lag behind.
+• Set a written patch deadline per severity.",High,1–2 Weeks,Attackers exploit known vulnerabilities soon after they are published. Unpatched systems are the easiest way in.,Not reviewed
+AV-03,Person 2,Asset & Vulnerability Management,Internal vulnerability scans run at least quarterly and serious findings are fixed.,PCI DSS v4.0.1 Req. 11.3.1 (p. 267) | NIST CSF 2.0 ID.RA-01,"How often do you run internal vulnerability scans, and how are high and critical findings fixed?","• Request the last four quarterly scan reports.
+• Confirm scans run at least once every three months.
+• Check that high and critical findings were fixed and rescanned.
+• Confirm scans are authenticated (Req. 11.3.1.2).",Medium,1–3 Months,"Regular scanning finds weaknesses before attackers do, but only if the findings are actually fixed.",Not reviewed
+AV-04,Person 2,Asset & Vulnerability Management,External penetration testing is done at least yearly and after major changes.,PCI DSS v4.0.1 Req. 11.4.3 (p. 278) | NIST CSF 2.0 ID.IM-02,"When was your last external penetration test, who performed it, and were the findings fixed?","• Request the latest external penetration test report.
+• Confirm testing at least once every 12 months and after significant changes.
+• Check the tester is qualified and independent of the team that runs the systems.
+• Track exploitable findings until they are fixed and retested (Req. 11.4.4).",High,1–3 Months,"A penetration test shows what a real attacker could do from the internet, for example against internet banking.",Not reviewed
+DP-01,Person 3,Data Protection & Encryption,"Card data is kept only as long as needed, then securely deleted.","PCI DSS v4.0.1 Req. 3.2.1 (p. 78) | NIST CSF 2.0 ID.AM-07, PR.DS-01","Do you have a retention policy for card data, and how do you make sure data is deleted once it's no longer needed?","• Review the data retention and disposal policy.
+• Check the process that finds and deletes expired card data.
+• Run a data-discovery scan on the data warehouse and CRM for card numbers.
+• Delete or tokenize any card data found outside approved systems.",Medium,1–3 Months,"The less card data the bank stores, the less there is to steal and the smaller the CDE is to protect.",Not reviewed
+DP-02,Person 3,Data Protection & Encryption,"CVV codes, full magnetic-stripe data and PINs are never stored after authorization.",PCI DSS v4.0.1 Req. 3.3.1 (p. 80) | NIST CSF 2.0 PR.DS-01,"Can you confirm that CVV codes, full magnetic-stripe data and PINs are never stored after a transaction is authorized, even encrypted?","• Review what the card management system and ATM switch store.
+• Scan databases and application/debug logs for CVV, track and PIN data.
+• Because the bank is a card issuer, also check the issuer conditions in Req. 3.3.3.
+• Securely delete any such data found and fix the source.",High,Immediate,This data lets criminals create counterfeit cards. Storing it after authorization is one of the most serious PCI DSS failures.,Not reviewed
+DP-03,Person 3,Data Protection & Encryption,"Card numbers (PAN) are unreadable wherever stored, including backups and logs.",PCI DSS v4.0.1 Req. 3.5.1 (p. 91) | NIST CSF 2.0 PR.DS-01,"How are card numbers protected wherever they are stored, including databases, backups and logs?","• List every location where full card numbers are stored.
+• Confirm the protection method for each (strong encryption, tokenization, truncation or keyed hashing).
+• Check backups and log files specifically.
+• Fix any location storing card numbers in clear text.",High,1–2 Weeks,"If attackers steal a database or backup, card numbers that are unreadable are useless to them.",Not reviewed
+DP-04,Person 3,Data Protection & Encryption,Encryption keys are replaced at the end of their defined lifetime.,PCI DSS v4.0.1 Req. 3.7.4 (p. 105) | NIST CSF 2.0 PR.DS-01,"Does each encryption key that protects card data have a defined lifetime (cryptoperiod), and are keys changed when it ends?","• Review the key management procedures.
+• Check that a cryptoperiod is defined for each key type.
+• Sample key-change records and compare them with the cryptoperiods.
+• Confirm keys are stored securely, e.g. in a hardware security module (Req. 3.6.1.2).",Medium,1–3 Months,"The longer a key is used, the more data is exposed if that key is ever compromised.",Not reviewed
+DP-05,Person 3,Data Protection & Encryption,Card data sent over public networks is protected with strong encryption.,PCI DSS v4.0.1 Req. 4.2.1 (p. 114) | NIST CSF 2.0 PR.DS-02,"Is card data always encrypted with strong cryptography when sent over public networks, for example to PayLink, ATMs and the mobile app?","• Map every path where card data travels over public networks.
+• Check protocol versions and that certificates are valid and trusted.
+• Confirm weak protocols (e.g. SSL and early TLS) are disabled.
+• Fix any unencrypted or weakly encrypted path.",High,1–2 Weeks,Card data sent unencrypted over public networks can be intercepted and read in transit.,Not reviewed
+VS-01,Person 3,Vendor & Supply Chain Risk,A list is kept of every service provider that handles or affects card data.,PCI DSS v4.0.1 Req. 12.8.1 (p. 316) | NIST CSF 2.0 GV.SC-04,"Do you keep a list of all service providers that handle card data or could affect its security, and what each one does?","• Request the service provider list.
+• Check that all five known vendors (PayLink, SecureATM, CoreSys, NileCloud, ShieldSOC) are on it.
+• Confirm it describes the service each provides.
+• Assign an owner to keep it current.",Medium,1–3 Months,Vendors extend the bank's attack surface. You can't manage vendor risk without knowing who the vendors are.,Not reviewed
+VS-02,Person 3,Vendor & Supply Chain Risk,Contracts make vendors responsible for protecting the card data they handle.,PCI DSS v4.0.1 Req. 12.8.2 (p. 317) | NIST CSF 2.0 GV.SC-05,Do your contracts with these providers state that they are responsible for the security of the card data they handle?,"• Review the contracts with PayLink, SecureATM and CoreSys.
+• Check for a written acknowledgment of security responsibility.
+• Add missing clauses at the next renewal.
+• Recommend breach-notification deadlines in each contract.",Medium,1–3 Months,"Without written responsibility, it's unclear who must protect the data and who is accountable after a breach.",Not reviewed
+VS-03,Person 3,Vendor & Supply Chain Risk,Each vendor's PCI DSS compliance is checked at least once a year.,"PCI DSS v4.0.1 Req. 12.8.4 (p. 320) | NIST CSF 2.0 GV.SC-07, DE.CM-06",How do you confirm each year that your service providers are still PCI DSS compliant?,"• Request each vendor's latest Attestation of Compliance (AOC).
+• Confirm checks happen at least once every 12 months.
+• Set up tracking of AOC expiry dates.
+• Define escalation steps for a vendor that is not compliant.",Medium,1–3 Months,A vendor compliant at signing may not stay compliant. Yearly checks catch lapses before they become breaches.,Not reviewed
+IR-01,Person 4,Incident Response & Business Continuity,An incident response plan exists and is ready to activate.,"PCI DSS v4.0.1 Req. 12.10.1 (p. 328) | NIST CSF 2.0 ID.IM-04, RS.MA-01","Do you have an incident response plan for suspected or confirmed card data breaches, and who can activate it?","• Review the plan against the required contents listed in Req. 12.10.1 (roles, communication, containment, recovery, business continuity, etc.).
+• Check that names and contact details are current.
+• Confirm ShieldSOC and PayLink are included in the plan.
+• Confirm who has authority to declare an incident.",High,1–2 Weeks,"In a breach, every hour counts. A ready plan cuts confusion, limits damage and speeds recovery.",Not reviewed
+IR-02,Person 4,Incident Response & Business Continuity,The incident response plan is reviewed and tested at least once a year.,PCI DSS v4.0.1 Req. 12.10.2 (p. 329) | NIST CSF 2.0 ID.IM-02,"When was the incident response plan last reviewed and tested, and what changed as a result?","• Request the report from the last test (e.g. a tabletop exercise).
+• Confirm review and testing happen at least once every 12 months.
+• Check that lessons learned were written into the plan.
+• Schedule a tabletop exercise on a card-data breach or ransomware scenario.",High,1–3 Months,"An untested plan often fails when it's needed: contacts are wrong, steps are unclear and roles overlap.",Not reviewed
+IR-03,Person 4,Incident Response & Business Continuity,Named people are available 24/7 to respond to incidents.,PCI DSS v4.0.1 Req. 12.10.3 (p. 330) | NIST CSF 2.0 RS.MA-01,"Who is available 24/7 to respond to security incidents, and how are they reached out of hours?","• Review the on-call roster.
+• Confirm the escalation path between ShieldSOC and the bank.
+• Test reaching the on-call person outside working hours.
+• Fill any gaps in coverage, e.g. weekends and holidays.",Medium,1–2 Weeks,"Attacks often happen at night, on weekends and during holidays, when fewer people are watching.",Not reviewed
+IR-04,Person 4,Incident Response & Business Continuity,Offline backups with card data are stored in a secure location and can be restored.,"PCI DSS v4.0.1 Req. 9.4.1.1 (p. 222) | NIST CSF 2.0 PR.DS-11, RC.RP-03","Where are offline backups containing card data stored, how is that location secured, and when did you last test a restore?","• Review where backups are stored (e.g. the Alexandria DR site).
+• Check access controls on the backup location.
+• Confirm the location's security is reviewed at least once every 12 months (Req. 9.4.1.2).
+• Request evidence of a recent restore test.",Medium,1–3 Months,Backups are both a target for theft and the lifeline for recovery after ransomware or a disaster.,Not reviewed
+LM-01,Person 4,Logging & Monitoring,Audit logs are enabled on all CDE systems and capture key events.,PCI DSS v4.0.1 Req. 10.2.1 (p. 240) | NIST CSF 2.0 PR.PS-04,"Are audit logs enabled on all CDE systems, and which events do they capture?","• Sample CDE systems and confirm logging is switched on.
+• Check that captured events match Req. 10.2.1.1–10.2.1.7 (user access to card data, admin actions, failed logins, etc.).
+• Confirm logs are sent to a central log system (SIEM).
+• Fix any systems with gaps.",High,1–2 Weeks,"Without logs, the bank can't detect attacks in progress or reconstruct what happened afterward.",Not reviewed
+LM-02,Person 4,Logging & Monitoring,Security-critical logs are reviewed every day.,PCI DSS v4.0.1 Req. 10.4.1 (p. 248) | NIST CSF 2.0 DE.AE-02,"Are security logs reviewed every day, and is the review done by automated tools or manually?","• Request evidence of daily reviews (SIEM dashboards, review tickets).
+• Confirm automated review mechanisms are used (Req. 10.4.1.1).
+• Sample recent alerts and check how they were followed up.
+• Define escalation rules between ShieldSOC and the bank.",High,1–2 Weeks,Logs that nobody reads don't stop attacks. Daily review catches suspicious activity early.,Not reviewed
+LM-03,Person 4,Logging & Monitoring,"Logs are kept for at least 12 months, with the last 3 months readily available.",PCI DSS v4.0.1 Req. 10.5.1 (p. 253) | NIST CSF 2.0 PR.PS-04,"How long do you keep audit logs, and how quickly can you retrieve the last three months?","• Check log retention settings on the central log system.
+• Confirm at least 12 months' retention, with the latest 3 months immediately available.
+• Ask for a live retrieval of logs from 3 months ago.
+• Expand storage if retention falls short.",Medium,1–3 Months,Breaches are often discovered months later. Investigators need older logs to find out what happened.,Not reviewed
+GA-01,Person 4,Governance & Security Awareness,"All staff receive security awareness training, including phishing.",PCI DSS v4.0.1 Req. 12.6.3 (p. 312) | NIST CSF 2.0 PR.AT-01,"Do all staff receive security awareness training when hired and regularly afterward, and does it cover phishing?","• Review training completion records and rates.
+• Confirm timing meets Req. 12.6.3 (check the exact wording in the PDF).
+• Check the content covers phishing and social engineering (Req. 12.6.3.1).
+• Recommend regular phishing simulations, linked to anti-phishing controls (Req. 5.4.1).",Medium,1–3 Months,Bank staff are prime targets for phishing and social engineering. Trained staff are one of the strongest defenses.,Not reviewed
